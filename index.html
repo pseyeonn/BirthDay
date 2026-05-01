@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BIRTHDAY // 지수</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==============================
+       SCREEN 1: INTRO / CANDLES
+       ============================== -->
+  <div id="screen-intro" class="screen active">
+
+    <div class="intro-meta">
+      <div class="meta-row">
+        <span class="mono">BIRTHDAY PROTOCOL — INITIATED</span>
+        <span class="mono dim" id="current-date"></span>
+      </div>
+      <div class="meta-row">
+        <span class="mono dim">SUBJECT</span>
+        <span class="mono pink" id="intro-subject-name"></span>
+      </div>
+    </div>
+
+    <div class="intro-title-block">
+      <div class="bday-nickname" id="intro-nickname"></div>
+      <div class="bday-name"     id="intro-name"></div>
+      <div class="bday-suffix">생일축하합니다</div>
+    </div>
+
+    <div class="countdown-row">
+      <span class="mono dim small">생일 종료까지</span>
+      <div class="countdown" id="countdown">23:59:59</div>
+    </div>
+
+    <div class="cake-scene">
+      <div class="cake-img-container">
+        <div id="candles-overlay" class="candles-overlay"></div>
+        <img class="cake-img" src="assets/cake.png" alt="케이크"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cake-fallback" style="display:none">
+          <div class="cfb-top"></div>
+          <div class="cfb-mid"></div>
+          <div class="cfb-bot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blow-area">
+      <div class="mic-status" id="mic-status">마이크를 켜고 생일 노동을 시작하세요.</div>
+
+      <div class="blow-gauge-wrap" id="blow-gauge-wrap" style="display:none">
+        <div class="blow-gauge-header">
+          <span class="mono small dim">BLOW POWER</span>
+          <span class="mono small" id="blow-pct" style="color:var(--pink)">0%</span>
+        </div>
+        <div class="blow-track">
+          <div class="blow-fill" id="blow-fill"></div>
+        </div>
+      </div>
+
+      <button id="mic-btn" class="blow-btn">마이크 켜고 촛불 불기</button>
+
+      <div class="fallback-wrap" id="fallback-wrap" style="display:none">
+        <button id="fallback-btn" class="fallback-btn">마이크가 안 돼요</button>
+        <span class="mono small dim">3초 동안 누르면 입장</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==============================
+       SCREEN 2: MAIN
+       ============================== -->
+  <div id="screen-main" class="screen">
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="messages">
+        메시지
+        <span class="tab-badge" id="msg-badge">7</span>
+      </button>
+      <button class="tab-btn" data-tab="cake">케이크</button>
+      <button class="tab-btn" data-tab="doljabi">돌잡이</button>
+    </nav>
+
+    <!-- TAB: MESSAGES -->
+    <div id="tab-messages" class="tab-panel active">
+      <div class="panel-header">
+        <div class="status-row">
+          <span class="mono dim small">처리되지 않은 축하</span>
+          <span class="mono pink" id="unread-count">7</span>
+        </div>
+        <div class="status-row">
+          <span class="mono dim small">오늘의 주인공 업무 진행률</span>
+          <span class="mono mint" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div id="message-field" class="message-field"></div>
+    </div>
+
+    <!-- TAB: CAKE -->
+    <div id="tab-cake" class="tab-panel">
+      <div class="panel-header">
+        <div class="status-row">
+          <span class="mono dim small">CAKE BUILDER v1.0</span>
+          <span class="mono mint" id="cake-status">장식을 올려주세요</span>
+        </div>
+        <div class="status-row">
+          <span class="mono dim small">장식 수</span>
+          <span class="mono" id="topping-count-display">0 / 20</span>
+        </div>
+      </div>
+      <div class="cake-workspace">
+        <div id="cake-canvas" class="cake-canvas">
+          <div id="cake-toppings" class="cake-toppings-layer"></div>
+          <div class="cake-build">
+            <div class="cb-top"></div>
+            <div class="cb-mid"></div>
+            <div class="cb-bot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="topping-grid">
+        <button class="top-btn" data-topping="cherry">체리</button>
+        <button class="top-btn" data-topping="strawberry">딸기</button>
+        <button class="top-btn" data-topping="candle">초</button>
+        <button class="top-btn" data-topping="star">별</button>
+        <button class="top-btn" data-topping="heart">하트</button>
+        <button class="top-btn" data-topping="sparkle">스파클</button>
+      </div>
+    </div>
+
+    <!-- TAB: DOLJABI -->
+    <div id="tab-doljabi" class="tab-panel">
+      <div class="panel-header">
+        <div class="mono dim small">DOLJABI // 2026</div>
+        <h2 class="panel-title">올해의 운명을<br>선택하라</h2>
+      </div>
+      <div id="doljabi-grid" class="doljabi-grid">
+        <div class="dol-item" data-item="money">
+          <div class="dol-icon">&#x20A9;</div>
+          <div class="dol-name">돈</div>
+        </div>
+        <div class="dol-item" data-item="mic">
+          <div class="dol-icon">&#x266A;</div>
+          <div class="dol-name">마이크</div>
+        </div>
+        <div class="dol-item" data-item="pen">
+          <div class="dol-icon">&#x270E;</div>
+          <div class="dol-name">연필</div>
+        </div>
+        <div class="dol-item" data-item="camera">
+          <div class="dol-icon">&#x25CE;</div>
+          <div class="dol-name">카메라</div>
+        </div>
+        <div class="dol-item" data-item="heart">
+          <div class="dol-icon">&#x2661;</div>
+          <div class="dol-name">하트</div>
+        </div>
+        <div class="dol-item" data-item="crown">
+          <div class="dol-icon">&#x2756;</div>
+          <div class="dol-name">왕관</div>
+        </div>
+      </div>
+      <div id="fortune-reveal" class="fortune-reveal hidden">
+        <div class="fortune-label" id="fortune-label"></div>
+        <div class="fortune-body" id="fortune-body"></div>
+        <button id="fortune-close" class="fortune-close-btn">운명을 받아들이다</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MESSAGE MODAL -->
+  <div id="msg-modal" class="msg-modal hidden">
+    <div class="modal-bg" id="modal-bg"></div>
+    <div class="modal-card">
+      <div class="modal-img-wrap" id="modal-img-wrap" style="display:none"></div>
+      <div class="modal-from" id="modal-from"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <button id="modal-done" class="modal-done-btn">완료 처리</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
